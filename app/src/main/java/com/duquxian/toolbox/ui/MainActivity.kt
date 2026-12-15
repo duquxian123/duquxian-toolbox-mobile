@@ -47,6 +47,10 @@ class MainActivity : AppCompatActivity() {
             DebugLogger.event("MainActivity", "Travel expense tool clicked")
             startActivity(Intent(this, TravelExpenseActivity::class.java))
         }
+        binding.cardLedMarquee.setOnClickListener {
+            DebugLogger.event("MainActivity", "LED marquee tool clicked")
+            startActivity(Intent(this, LedMarqueeActivity::class.java))
+        }
         binding.buttonAbout.setOnClickListener {
             showAboutDialog()
         }
