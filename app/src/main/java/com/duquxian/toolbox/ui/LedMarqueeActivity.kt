@@ -138,6 +138,9 @@ class LedMarqueeActivity : AppCompatActivity() {
         binding.toggleSpeed.check(buttonForSpeed(config.speed))
         binding.toggleDensity.check(buttonForDensity(config.density))
         binding.switchBorder.isChecked = config.borderEnabled
+        binding.switchBorder.setText(
+            if (config.borderEnabled) R.string.switch_enabled else R.string.switch_disabled,
+        )
         binding.textSpeedValue.text = getString(
             R.string.led_level_value,
             speedLabel(config.speed),

@@ -525,7 +525,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:contentDescription="@string/led_border_title" />
+                            android:contentDescription="@string/led_border_title"
+                            android:text="@string/switch_disabled" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
