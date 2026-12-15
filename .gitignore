@@ -11,9 +11,10 @@ local.properties
 .tooling/
 ztemp/
 
-# Signing and release material
+# Private signing material; only the explicit public community test key is tracked.
 *.jks
 *.keystore
+!signing/community-test.keystore
 keystore.properties
 
 # Generated install packages stay local.

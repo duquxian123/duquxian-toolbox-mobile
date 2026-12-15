@@ -21,6 +21,9 @@ val releaseSigningProperties = requiredReleaseProperties.associateWith { propert
     keystoreProperties.getProperty(property)?.takeIf(String::isNotBlank)
 }
 val hasReleaseSigning = releaseSigningProperties.values.all { it != null }
+val communitySigningProperties = Properties().apply {
+    rootProject.file("signing/community-signing.properties").inputStream().use(::load)
+}
 
 android {
     namespace = "com.duquxian.toolbox"
@@ -30,13 +33,19 @@ android {
         applicationId = "com.duquxian.toolbox"
         minSdk = 28
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.10.0"
+        versionCode = 20
+        versionName = "0.10.1-community"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
+        create("community") {
+            storeFile = rootProject.file(communitySigningProperties.getProperty("storeFile"))
+            storePassword = communitySigningProperties.getProperty("storePassword")
+            keyAlias = communitySigningProperties.getProperty("keyAlias")
+            keyPassword = communitySigningProperties.getProperty("keyPassword")
+        }
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = rootProject.file(releaseSigningProperties.getValue("storeFile")!!)
@@ -48,10 +57,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("community")
+        }
         release {
             isMinifyEnabled = false
-            if (hasReleaseSigning) {
-                signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("community")
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

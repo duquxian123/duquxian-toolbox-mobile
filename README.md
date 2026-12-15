@@ -2,7 +2,7 @@
 
 > 把常用系统动作放进一个随手可触的悬浮球，再带上离线报销小工具和一块全屏 LED 字幕牌。
 
-**Android 9+ · Kotlin · 本地运行 · 当前版本 0.10.0**
+**Android 9+ · Kotlin · 本地运行 · 当前版本 0.10.1-community**
 
 独去闲工具箱是一款轻量的 Android 效率工具。激活悬浮球后，无需频繁返回桌面，就可以通过单击或四向滑动完成返回、锁屏、打开通知栏、启动指定应用等操作。工具箱内还包含“出差报销随手记”，用于在手机本地记录行程和支出，并导出 Excel 文件；也包含“LED 滚动字幕”，可把手动输入的文字或实时时间变成全屏点阵字幕。
 
@@ -177,11 +177,22 @@ Windows：
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-也可以直接使用 Android Studio 打开项目。构建生成的 APK 默认使用调试签名，不适合直接发布到应用商店。
+也可以直接使用 Android Studio 打开项目。
 
-### 构建签名 Release APK
+### 社区测试签名
 
-仓库只提供签名配置示例，维护者使用的密钥和密码不会提交到 Git。
+为了让不同电脑和朋友 Fork 打出的社区包共用固定签名，仓库公开保存：
+
+- `signing/community-test.keystore`：社区测试密钥；
+- `signing/community-signing.properties`：该密钥的文件名、别名和口令。
+
+Debug 和 Release 默认都使用这把密钥。首次从其他签名的旧版本切换过来，需要卸载旧版一次。之后在任何电脑或 Fork 上打出的社区包，只要使用仓库中的密钥和相同包名，就可以互相覆盖安装。
+
+> **安全警告：这是公开的社区测试签名，不提供发布者身份认证。** 任何能看到仓库的人都能签出可以覆盖已安装社区版的 APK。不要用它保护不可逆的重要数据，也不要把它当作官方正版凭证。需要可验证来源的正式发行时，应改用仅由受信任发布者持有的私有密钥。
+
+### 可选：使用私有密钥构建 Release
+
+如果本地存在完整的 `keystore.properties`，Release 构建会改用其中的私有密钥；Debug 仍使用社区测试签名。
 
 1. 将 `keystore.properties.example` 复制为 `keystore.properties`；
 2. 填入本地签名文件路径、密钥库密码和密钥密码；
@@ -206,7 +217,7 @@ Windows：
 app/build/outputs/apk/release/app-release.apk
 ```
 
-`keystore.properties`、`.jks` 和 `.keystore` 文件均已被 `.gitignore` 排除。Release 私钥丢失后，无法继续发布能够覆盖安装旧版本的 APK，因此需要妥善备份。
+除明确列出的 `signing/community-test.keystore` 外，`keystore.properties`、`.jks` 和 `.keystore` 文件均已被 `.gitignore` 排除。私有 Release 密钥丢失后，无法继续发布能够覆盖安装旧版本的 APK，因此需要妥善备份。
 
 ## 验证
 
