@@ -7,6 +7,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.duquxian.toolbox.R
@@ -110,9 +111,9 @@ class LedMarqueeActivity : AppCompatActivity() {
                 updateConfig(config.copy(density = density))
             }
         }
-        binding.switchBorder.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchBorder.setOnClickListener {
             if (!renderingControls) {
-                updateConfig(config.copy(borderEnabled = isChecked))
+                updateConfig(config.copy(borderEnabled = !config.borderEnabled))
             }
         }
     }
@@ -137,9 +138,20 @@ class LedMarqueeActivity : AppCompatActivity() {
         binding.groupSpeed.visibility = if (config.motion == LedMotion.SCROLL) View.VISIBLE else View.GONE
         binding.toggleSpeed.check(buttonForSpeed(config.speed))
         binding.toggleDensity.check(buttonForDensity(config.density))
-        binding.switchBorder.isChecked = config.borderEnabled
         binding.switchBorder.setText(
             if (config.borderEnabled) R.string.switch_enabled else R.string.switch_disabled,
+        )
+        binding.switchBorder.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(
+                this,
+                if (config.borderEnabled) R.color.red_primary else R.color.surface_alt,
+            ),
+        )
+        binding.switchBorder.setTextColor(
+            ContextCompat.getColor(
+                this,
+                if (config.borderEnabled) R.color.on_primary else R.color.red_primary,
+            ),
         )
         binding.textSpeedValue.text = getString(
             R.string.led_level_value,

@@ -520,13 +520,16 @@
                                 android:textSize="12sp" />
                         </LinearLayout>
 
-                        <com.google.android.material.materialswitch.MaterialSwitch
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/switchBorder"
+                            style="@style/Widget.Toolbox.OutlinedButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="40dp"
                             android:layout_marginStart="12dp"
-                            android:contentDescription="@string/led_border_title"
-                            android:text="@string/switch_disabled" />
+                            android:minWidth="72dp"
+                            android:minHeight="40dp"
+                            android:text="@string/switch_disabled"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
