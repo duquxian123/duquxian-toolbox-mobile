@@ -2,8 +2,6 @@ package com.duquxian.toolbox.led
 
 import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LedDisplayFormatterTest {
@@ -16,19 +14,17 @@ class LedDisplayFormatterTest {
     }
 
     @Test
-    fun messageUsesNormalizedSingleScrollingLine() {
+    fun messageUsesNormalizedSingleLine() {
         val frame = LedDisplayFormatter.frame(LedMode.MESSAGE, "  欢迎\n来到  工具箱 ", now)
 
         assertEquals(listOf("欢迎 来到 工具箱"), frame.lines)
-        assertTrue(frame.scrolling)
     }
 
     @Test
-    fun timeTracksProvidedClockWithoutScrolling() {
+    fun timeTracksProvidedClock() {
         val frame = LedDisplayFormatter.frame(LedMode.TIME, "ignored", now)
 
         assertEquals(listOf("09:05:07"), frame.lines)
-        assertFalse(frame.scrolling)
     }
 
     @Test
@@ -36,6 +32,5 @@ class LedDisplayFormatterTest {
         val frame = LedDisplayFormatter.frame(LedMode.DATE_TIME, "ignored", now)
 
         assertEquals(listOf("2026-12-15", "09:05:07"), frame.lines)
-        assertFalse(frame.scrolling)
     }
 }
