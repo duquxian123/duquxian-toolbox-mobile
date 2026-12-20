@@ -204,7 +204,9 @@ function clearAll() {
 
 function getCategories() {
   const list = readList(CATEGORIES_KEY)
-  const source = list.length > 0 ? list : DEFAULT_CATEGORIES
+  const source = list.length > 0
+    ? list
+    : DEFAULT_CATEGORIES.map((item) => Object.assign({}, item))
   return source
     .slice()
     .sort((a, b) => a.order - b.order)

@@ -88,6 +88,13 @@ class SettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        waitingToEnable = savedInstanceState?.getBoolean(STATE_WAITING_TO_ENABLE) ?: false
+        pendingFlashlightGesture = savedGesture(
+            savedInstanceState?.getString(STATE_PENDING_FLASHLIGHT_GESTURE),
+        )
+        pendingAppGesture = savedGesture(
+            savedInstanceState?.getString(STATE_PENDING_APP_GESTURE),
+        )
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         SystemUi.configure(window, binding.root)
@@ -157,6 +164,13 @@ class SettingsActivity : AppCompatActivity() {
         binding.buttonHelp.setOnClickListener {
             showHelpDialog()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_WAITING_TO_ENABLE, waitingToEnable)
+        outState.putString(STATE_PENDING_FLASHLIGHT_GESTURE, pendingFlashlightGesture?.name)
+        outState.putString(STATE_PENDING_APP_GESTURE, pendingAppGesture?.name)
     }
 
     override fun onResume() {
@@ -600,5 +614,15 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private companion object {
+        const val STATE_WAITING_TO_ENABLE = "waiting_to_enable"
+        const val STATE_PENDING_FLASHLIGHT_GESTURE = "pending_flashlight_gesture"
+        const val STATE_PENDING_APP_GESTURE = "pending_app_gesture"
+
+        fun savedGesture(name: String?): BubbleGesture? {
+            return BubbleGesture.entries.firstOrNull { it.name == name }
+        }
     }
 }

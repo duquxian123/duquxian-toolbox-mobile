@@ -30,15 +30,30 @@ function cleanFileName(name) {
   return text.slice(0, FILE_NAME_MAX)
 }
 
+function truncateCodePoints(text, maxLength) {
+  return Array.from(String(text)).slice(0, maxLength).join('')
+}
+
 function cleanSheetName(name, used) {
-  let text = String(name == null ? '' : name).replace(/[\\/?*[\]:]/g, '_').trim()
+  let text = String(name == null ? '' : name)
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
+    .replace(/[\\/?*[\]:]/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^'+|'+$/g, '')
+    .trim()
   if (!text) text = 'Sheet'
-  text = text.slice(0, SHEET_NAME_MAX)
+  if (text.toLowerCase() === 'history') text = 'History_'
+  text = truncateCodePoints(text, SHEET_NAME_MAX)
+    .replace(/^'+|'+$/g, '')
+    .trim()
+  if (!text) text = 'Sheet'
   let candidate = text
   let counter = 2
-  while (used.indexOf(candidate) >= 0) {
+  const normalizedUsed = used.map((value) => String(value).toLowerCase())
+  while (normalizedUsed.indexOf(candidate.toLowerCase()) >= 0) {
     const suffix = '(' + counter + ')'
-    candidate = text.slice(0, SHEET_NAME_MAX - suffix.length) + suffix
+    candidate = truncateCodePoints(text, SHEET_NAME_MAX - suffix.length) + suffix
     counter += 1
   }
   used.push(candidate)

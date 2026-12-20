@@ -68,7 +68,7 @@
 
     <string name="debug_log">诊断日志</string>
     <string name="debug_log_title">诊断日志</string>
-    <string name="debug_log_description">日志仅保存在本机，不会自动上传。可以复制最近日志，也可以导出完整文本文件后传到电脑。</string>
+    <string name="debug_log_description">日志仅保存在本机，不会自动上传。为排查悬浮球问题，日志会记录前台应用包名；你可以复制最近日志，也可以导出完整文本文件后自行处理。</string>
     <string name="copy_log">复制摘要</string>
     <string name="export_log_file">导出完整日志</string>
     <string name="export_log_file_name">独去闲工具箱诊断日志.txt</string>
@@ -122,9 +122,9 @@
     <string name="switch_disabled">已关闭</string>
     <string name="gesture_unavailable_screenshot">截屏（需要 Android 14+）</string>
     <string name="view_help">查看操作说明</string>
-    <string name="system_settings_note">Android 系统设置页会暂时隐藏悬浮球，离开后自动恢复。</string>
+    <string name="system_settings_note">部分 Android 系统会在系统设置等页面自动隐藏非系统悬浮窗；离开后通常会自动恢复。</string>
     <string name="help_dialog_title">使用方法</string>
-    <string name="help_dialog_message">单击、上滑、下滑、左滑和右滑都可以分别设置动作与震动反馈。\n\n长按后拖动可以移动悬浮球位置。\n\n选择“手势震动反馈”后，只有动作实际执行成功才会震动；“无动作”和动作失败不会震动。\n\n进入 Android 系统设置页时悬浮球会暂时隐藏。</string>
+    <string name="help_dialog_message">单击、上滑、下滑、左滑和右滑都可以分别设置动作与震动反馈。\n\n长按后拖动可以移动悬浮球位置。\n\n选择“手势震动反馈”后，只有动作实际执行成功才会震动；“无动作”和动作失败不会震动。\n\n在部分 Android 系统设置页中，系统会自动暂时隐藏悬浮球，离开后通常恢复。</string>
     <string name="check_permissions">检查权限</string>
     <string name="got_it">知道了</string>
     <string name="cancel">取消</string>
@@ -177,7 +177,7 @@
     <string name="about_dialog_title">说明与隐私</string>
     <string name="about_version_line">版本 %1$s（版本代码 %2$d）</string>
     <string name="about_dialog_message_with_version">%1$s\n\n%2$s</string>
-    <string name="about_dialog_message">独去闲工具箱完全在本机运行，不连接服务器，不读取窗口内容、密码或个人输入，不采集使用记录。\n\n悬浮窗用于显示悬浮球；前台服务用于保持它运行；无障碍服务只用于执行你选择或触发的系统动作。\n\n你可以从运行通知或悬浮球设置页随时停止悬浮球，并在系统设置中关闭无障碍服务。</string>
+    <string name="about_dialog_message">独去闲工具箱不连接服务器，不读取窗口内容、密码或个人输入。\n\n悬浮窗用于显示悬浮球；前台服务用于保持它运行；无障碍服务只用于执行你选择或触发的系统动作。为排查悬浮球问题，诊断日志会记录前台应用包名；日志只保存在本机，可在“诊断日志”查看、导出或清空。\n\n你可以从运行通知或悬浮球设置页随时停止悬浮球，并在系统设置中关闭无障碍服务。</string>
     <string name="close">关闭</string>
     <string name="back">返回</string>
 </resources>

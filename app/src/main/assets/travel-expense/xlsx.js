@@ -138,8 +138,32 @@ function zip(files, now) {
   return out
 }
 
+function cleanXmlText(text) {
+  const value = String(text)
+  let result = ''
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code >= 0xD800 && code <= 0xDBFF) {
+      if (i + 1 < value.length) {
+        const low = value.charCodeAt(i + 1)
+        if (low >= 0xDC00 && low <= 0xDFFF) {
+          result += value[i] + value[i + 1]
+          i += 1
+        }
+      }
+      continue
+    }
+    if (code >= 0xDC00 && code <= 0xDFFF) continue
+    if (code === 0x09 || code === 0x0A || code === 0x0D ||
+        (code >= 0x20 && code !== 0xFFFE && code !== 0xFFFF)) {
+      result += value[i]
+    }
+  }
+  return result
+}
+
 function escapeXml(text) {
-  return String(text)
+  return cleanXmlText(text)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

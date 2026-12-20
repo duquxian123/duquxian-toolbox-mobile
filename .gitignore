@@ -1,6 +1,7 @@
 # Android Studio
 .idea/
 *.iml
+.android/
 .gradle/
 .kotlin/
 build/

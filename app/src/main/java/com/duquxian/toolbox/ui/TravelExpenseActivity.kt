@@ -126,16 +126,22 @@ class TravelExpenseActivity : AppCompatActivity() {
 
     private fun shareWorkbook(fileName: String, mimeType: String, encodedData: String) {
         lifecycleScope.launch {
-            val file = withContext(Dispatchers.IO) {
-                val safeName = fileName
-                    .replace(Regex("""[\\/:*?"<>|]"""), "_")
-                    .take(160)
-                    .ifBlank { "出差报销.xlsx" }
-                    .let { if (it.endsWith(".xlsx", ignoreCase = true)) it else "$it.xlsx" }
-                val directory = File(cacheDir, "tool-exports").apply { mkdirs() }
-                File(directory, safeName).apply {
-                    writeBytes(Base64.decode(encodedData, Base64.DEFAULT))
+            val fileResult = withContext(Dispatchers.IO) {
+                runCatching {
+                    val safeName = fileName
+                        .replace(Regex("""[\\/:*?"<>|]"""), "_")
+                        .take(160)
+                        .ifBlank { "出差报销.xlsx" }
+                        .let { if (it.endsWith(".xlsx", ignoreCase = true)) it else "$it.xlsx" }
+                    val directory = File(cacheDir, "tool-exports").apply { mkdirs() }
+                    File(directory, safeName).apply {
+                        writeBytes(Base64.decode(encodedData, Base64.DEFAULT))
+                    }
                 }
+            }
+            val file = fileResult.getOrElse { error ->
+                showWorkbookError("Failed to write workbook", error)
+                return@launch
             }
             runCatching {
                 val uri = FileProvider.getUriForFile(
@@ -151,14 +157,18 @@ class TravelExpenseActivity : AppCompatActivity() {
                 }
                 startActivity(Intent.createChooser(shareIntent, getString(R.string.travel_expense_share_title)))
             }.onFailure { error ->
-                DebugLogger.error("TravelExpense", "Failed to share workbook", error)
-                Toast.makeText(
-                    this@TravelExpenseActivity,
-                    R.string.travel_expense_file_error,
-                    Toast.LENGTH_SHORT,
-                ).show()
+                showWorkbookError("Failed to share workbook", error)
             }
         }
+    }
+
+    private fun showWorkbookError(message: String, error: Throwable) {
+        DebugLogger.error("TravelExpense", message, error)
+        Toast.makeText(
+            this@TravelExpenseActivity,
+            R.string.travel_expense_file_error,
+            Toast.LENGTH_SHORT,
+        ).show()
     }
 
     private inner class ToolboxBridge {
