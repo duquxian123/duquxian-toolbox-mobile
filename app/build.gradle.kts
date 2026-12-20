@@ -33,8 +33,8 @@ android {
         applicationId = "com.duquxian.toolbox"
         minSdk = 28
         targetSdk = 35
-        versionCode = 26
-        versionName = "0.12.2-community"
+        versionCode = 27
+        versionName = "0.12.3-community"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
